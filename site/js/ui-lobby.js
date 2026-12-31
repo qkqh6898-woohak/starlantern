@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   const { h, ui } = SL, C = SL.core, D = SL.data;
-  SL.VERSION = '0.1.2';
+  SL.VERSION = '0.1.3';
   /* newest build on GitHub: the asset name must stay starlantern.zip so this address keeps pointing at the latest release */
   SL.RELEASE_URL = 'https://github.com/qkqh6898-woohak/starlantern/releases/latest/download/starlantern.zip';
   SL.APK_URL = 'https://github.com/qkqh6898-woohak/starlantern/releases/latest/download/starlantern.apk';

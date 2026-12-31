@@ -81,6 +81,7 @@
 .wd-chips{display:flex;gap:8px}.wd-chips .k-chipbox{position:relative}
 .wd-maybe{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2.5px #8b5cf6}.k-chipbox>.wd-maybe{position:absolute;right:-3px;top:-3px;width:11px;height:11px;box-shadow:inset 0 0 0 3px #8b5cf6,0 0 0 1px #fff}
 .is-got .k-chipbox{filter:grayscale(.6);opacity:.55}
+.wd-s3{gap:6px;font-size:var(--f-xs)}.wd-s3__r{display:inline-flex;align-items:center;gap:2px}.wd-s3__r b{font-variant-numeric:tabular-nums}.wd-s3.is-got .k-stars,.wd-s3.is-got .wd-s3__r{filter:grayscale(.6);opacity:.55}
 .wd-foot{align-items:flex-end;padding:4px 16px 12px;gap:9px}.wd-foot .k-btn{min-width:0;padding:0 14px;height:44px;margin-bottom:3px;font-size:14px}.wd-foot .k-btn:nth-child(3){margin-left:auto;padding:0 18px;font-size:15px}.wd-foot .wd-start{min-width:150px;font-size:17px}
 
 /* ============ battle ============ */

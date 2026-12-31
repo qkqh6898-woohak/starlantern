@@ -171,8 +171,15 @@
   ui.toast = text => {
     const host = SL.$('#toast'); host.classList.toggle('is-top', SL.modals.length > 0);
     const t = h('div', { class: 'k-toast' }, h('i', { class: 'k-diamond' }), text);
-    [...host.children].forEach(c => { if (c.dataset.t === text || host.children.length > 1) c.remove(); }); t.dataset.t = text;
-    host.append(t); setTimeout(() => { t.classList.add('is-out'); setTimeout(() => t.remove(), 170); }, 1500 + Math.min(1500, String(text).length * 40));
+    const top = host.classList.contains('is-top');   // a popup is open: one small toast in the strip above its title
+    [...host.children].forEach(c => { if (top || c.dataset.t === text || host.children.length > 1) c.remove(); }); t.dataset.t = text;
+    host.append(t);
+    if (!top && SL.root && SL.rect) try {              // slide into the free part of the top bar, between the screen title and the wallet
+      const W = SL.W, w = SL.rect(t).w, lead = SL.$('.k-topbar__lead', SL.root) || SL.$('.lb-cap', SL.root), a = lead && SL.rect(lead);
+      const L = a && a.w ? a.x + a.w : 0, R = SL.$$('.k-topbar>.k-topbar__sp~*', SL.root).reduce((m, e) => { const b = SL.rect(e); return b.w ? Math.min(m, b.x) : m; }, W);
+      if (R - L - 20 >= w) t.style.left = Math.round(Math.min(Math.max(W / 2, L + 10 + w / 2), R - 10 - w / 2) - W / 2) + 'px';
+    } catch (e) { }
+    setTimeout(() => { t.classList.add('is-out'); setTimeout(() => t.remove(), 170); }, 1500 + Math.min(1500, String(text).length * 40));
   };
 
   ui.rewardChip = (r, o = {}) => {

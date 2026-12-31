@@ -39,11 +39,11 @@
 .in-skip{position:absolute;right:calc(18px + var(--safe-r));top:14px}
 
 /* ============ lobby ============ */
-.lb{--mw:clamp(240px,calc(var(--W)*.335),306px)}
+.lb{--mw:clamp(240px,calc(var(--W)*.335),306px);--lbd:clamp(0px,calc(800px - var(--W)),50px)}
 .lb .k-topbar{left:auto}
 .lb-set{margin-left:2px}
 .lb-hero{position:absolute;left:calc(176px + var(--safe-l));right:calc(var(--mw) + 2px + var(--safe-r));top:0;bottom:0}
-.lb-fig{position:absolute;left:50%;bottom:-8px;width:268px;height:402px;margin-left:-134px;pointer-events:none}
+.lb-fig{position:absolute;left:50%;bottom:calc(-8px - var(--lbd)*.48);width:268px;height:calc(402px - var(--lbd)*.52);margin-left:-134px;pointer-events:none}
 .lb-fig img{position:relative;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 10px rgba(20,60,120,.32))}
 .lb-face{position:absolute;left:58%;top:18%;width:2px;height:2px}
 .lb-tap{position:absolute;left:50%;top:54px;bottom:0;width:190px;margin-left:-95px}

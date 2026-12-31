@@ -68,6 +68,7 @@
     const render = () => {
       const st = SL.core.stage(id), mine = SL.core.partyPower(), can = SL.core.canEnter(id), ap = SL.core.ap(), [tag, txt, cls] = level(mine, d.power);
       const s1 = SL.core.canSweep(id, 1), s5 = SL.core.canSweep(id, 5), noAp = st.unlocked && ap.cur < d.ap;
+      const s3 = SL.data.stars3 || [], got3 = st.stars >= 3;   // one-time bonus for the first 3-star clear
       const note = !can.ok ? [noAp ? 'ap' : 'lock', can.reason + (noAp ? ` (다음 충전 ${mmss(ap.nextInSec)})` : '')]
         : st.stars < 3 ? ['sweep', '별 3개로 완료하면 소탕할 수 있어요'] : s5.ok ? ['sweep', '소탕하면 전투 없이 보상을 받아요'] : ['ap', '소탕 ×5에는 행동력 ' + d.ap * 5 + '이 필요해요'];
       body.replaceChildren(
@@ -84,7 +85,9 @@
           h('div', { class: ['wd-note', !can.ok && 'is-bad'] }, ui.icon(note[0], 20), h('span', null, note[1]))),
         h('div', { class: 'wd-sheet__r' },
           h('div', { class: ['k-well wd-power', cls] }, h('div', null, h('span', null, '권장 전투력'), h('b', null, SL.num(d.power))), ui.icon('power', 26), h('div', null, h('span', null, '우리 편성'), h('b', { class: 'is-mine' }, SL.num(mine))), h('span', { class: 'k-tag k-tag--' + tag }, txt)),
-          h('div', { class: 'wd-lab' }, h('i', { class: 'k-diamond' }), '첫 완료 보상', st.cleared && h('span', { class: 'k-tag k-tag--mint' }, '받음')),
+          h('div', { class: 'wd-lab' }, h('i', { class: 'k-diamond' }), '첫 완료 보상', st.cleared && h('span', { class: 'k-tag k-tag--mint' }, '받음'),
+            h('span', { class: ['wd-lab__r wd-s3', got3 && 'is-got'], role: 'img', 'aria-label': `별 3개 첫 달성 보상: ${s3.map(r => `${ui.ITEM[r.k] || r.k} ${SL.num(r.n)}`).join(', ')}${got3 ? ' (받음)' : ''}` },
+              ui.stars(3, 3, 's'), !got3 && '첫 달성', s3.map(r => h('span', { class: 'wd-s3__r' }, ui.icon(r.k, 18), h('b', null, SL.num(r.n)))), got3 && h('span', { class: 'k-tag k-tag--mint' }, '받음'))),
           h('div', { class: st.cleared && 'is-got' }, chips(d.first)),
           h('div', { class: 'wd-lab' }, h('i', { class: 'k-diamond' }), '반복 보상', h('span', { class: 'wd-lab__r' }, h('i', { class: 'wd-maybe' }), '확률')),
           chips(d.drops)));
