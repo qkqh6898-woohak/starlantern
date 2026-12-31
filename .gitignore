@@ -3,3 +3,5 @@ dev/shots/
 release/
 node_modules/
 *.log
+keys/
+android/build/

@@ -8,9 +8,10 @@
 (function () {
   'use strict';
   const { h, ui } = SL, C = SL.core, D = SL.data;
-  SL.VERSION = '0.1.1';
+  SL.VERSION = '0.1.2';
   /* newest build on GitHub: the asset name must stay starlantern.zip so this address keeps pointing at the latest release */
   SL.RELEASE_URL = 'https://github.com/qkqh6898-woohak/starlantern/releases/latest/download/starlantern.zip';
+  SL.APK_URL = 'https://github.com/qkqh6898-woohak/starlantern/releases/latest/download/starlantern.apk';
   const RANK = { SSR: 3, SR: 2, R: 1 };
 
   ui.motes = n => h('div', { class: 'mt-motes', 'aria-hidden': 'true' }, Array.from({ length: n }, (_, i) => {
@@ -36,12 +37,13 @@
       const r = C.setName(input.value); input.blur(); input.value = C.captain().name; ui.toast(r.ok ? '이름을 바꿨어요' : r.reason);
     };
     input.addEventListener('keydown', e => { if (e.isComposing) return; e.stopPropagation(); if (e.key === 'Enter') saveName(); if (e.key === 'Escape') input.blur(); });
+    const dl = (label, url, kind, name) => h('a', { class: 'k-btn k-btn--' + kind + ' k-btn--sm st-dl', href: url, target: '_blank', rel: 'noopener', 'data-sfx': 'confirm', 'aria-label': name + ' 받기 (새 창)' }, h('span', { class: 'k-btn__txt' }, label));
     ui.modal({
       title: '설정', body: [
         row('crown', '선장 이름', '8자까지', h('div', { class: 'k-row' }, input, ui.btn('변경', { kind: 'sky', size: 'sm', onClick: saveName }))),
         row('sound', '효과음', null, ui.toggle(SL.sfx.isOn(), v => { SL.sfx.setOn(v); if (v) SL.sfx.play('confirm'); }, '효과음')),
         row('play', '배경 음악', null, ui.toggle(SL.sfx.musicOn(), v => { SL.sfx.setMusic(v); if (v) SL.sfx.bgm('lobby'); }, '배경 음악')),
-        row('chest', '최신 버전 받기', 'GitHub 릴리즈 · 게임 묶음(zip)', h('a', { class: 'k-btn k-btn--sky k-btn--sm st-dl', href: SL.RELEASE_URL, target: '_blank', rel: 'noopener', 'data-sfx': 'confirm', 'aria-label': '최신 버전 받기 (새 창)' }, h('span', { class: 'k-btn__txt' }, '받기'))),
+        row('chest', '최신 버전 받기', 'GitHub 릴리즈', h('div', { class: 'k-row' }, dl('APK', SL.APK_URL, 'sky', '안드로이드 앱(apk)'), dl('ZIP', SL.RELEASE_URL, 'ghost', '게임 묶음(zip)'))),
         h('div', { class: 'st-foot' }, h('span', { class: 'k-sub k-num' }, '별등 항해단 v' + SL.VERSION), ui.btn('기록 지우기', { kind: 'danger', size: 'sm', onClick: reset }))
       ]
     });

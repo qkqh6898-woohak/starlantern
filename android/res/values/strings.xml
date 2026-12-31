@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">별등 항해단</string>
+    <string name="press_again">한 번 더 누르면 게임을 닫아요</string>
+    <string name="no_browser">링크를 열 브라우저가 없어요</string>
+</resources>
