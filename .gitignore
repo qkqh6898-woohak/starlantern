@@ -5,3 +5,5 @@ node_modules/
 *.log
 keys/
 android/build/
+art/daily/
+__pycache__/

@@ -1,5 +1,5 @@
 /* main.js — boot, title screen, first-run intro. (owner: B)
- * Screens   'title'  logo over the lobby picture; a tap goes to 'intro' (new save) or 'lobby'
+ * Screens   'title'  logo over the key visual (assets/bg/title.webp); a tap goes to 'intro' (new save) or 'lobby'
  *           'intro'  three lines of dialogue, then SL.go('gacha', {first:true}) for the free 10-pull (lobby if there is no gacha screen)
  * The intro counts as seen once setting 'introDone' is set or the free 10-pull has been used.
  * URL hash (screenshots): #kitdemo | #crew | #screen=hero&id=aria  -> opens that screen with {id:'aria'} as params.
@@ -46,9 +46,8 @@
     enter(root) {
       let gone = false;
       const start = () => { if (gone) return; gone = true; seenIntro() ? SL.go('lobby') : SL.go('intro', {}, { replace: true }); };
-      const star = SL.core.owned().length > 3 && SL.meta ? SL.meta.rep() : 'aria';
-      root.append(drift(), h('div', { class: 'tt-glow' }), ui.motes(14),
-        h('div', { class: 'tt-art' }, h('img', { class: 'fx-breathe', src: SL.asset.char(star, 'full'), alt: '' })),
+      const kv = ui.bg('title'); kv.classList.add('tt-kv');      // 대표 그림: 오른쪽에 아리아, 왼쪽 하늘에 로고
+      root.append(kv, h('div', { class: 'tt-shade' }), ui.motes(14),
         h('div', { class: 'tt-veil' }),
         h('div', { class: 'tt-left' }, ui.logo(), h('div', { class: 'tt-start' }, h('i', { class: 'k-diamond' }), h('span', null, '화면을 눌러 시작'), h('i', { class: 'k-diamond' }))),
         h('span', { class: 'tt-ver' }, 'v' + SL.VERSION),
@@ -104,7 +103,7 @@
     const hash = decodeURIComponent(location.hash.slice(1)); let name = 'title', params = {};
     if (hash) { params = Object.fromEntries(new URLSearchParams(hash)); name = params.screen || hash.split('&')[0]; delete params.screen; delete params[name]; }
     if (name === 'kitdemo' && !SL.has(name)) await new Promise(r => { const s = h('script', { src: 'js/dev-kitdemo.js' }); s.onload = s.onerror = r; document.head.append(s); });
-    await Promise.race([SL.preload([SL.asset.bg('lobby'), SL.asset.char('aria', 'full')]), SL.wait(3500)]);
+    await Promise.race([SL.preload([SL.asset.bg('title'), SL.asset.bg('lobby'), SL.asset.char('aria', 'full')]), SL.wait(3500)]);
     if (!SL.has(name)) { name = 'title'; params = {}; }
     SL.emit('boot'); SL.go(name, params);
     const b = SL.$('#boot'); if (b) { b.classList.add('is-out'); setTimeout(() => b.remove(), 260); }
