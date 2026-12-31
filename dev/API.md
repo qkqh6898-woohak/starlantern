@@ -1,4 +1,4 @@
-# 별등 항해단: data / core / battle API
+# 별빛 정원: data / core / battle API
 
 Order: `app.js`, `data.js`, `core.js`, `battle.js`. Test: `node dev/test-core.mjs`.
 Failures return `{ok:false, reason}`; `reason` is Korean and ready for `SL.ui.toast`. Every mutation saves and emits `'change'`.

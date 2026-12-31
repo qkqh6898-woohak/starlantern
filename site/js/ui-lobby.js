@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   const { h, ui } = SL, C = SL.core, D = SL.data;
-  SL.VERSION = '0.1.3';
+  SL.VERSION = '0.1.4';
   /* newest build on GitHub: the asset name must stay starlantern.zip so this address keeps pointing at the latest release */
   SL.RELEASE_URL = 'https://github.com/qkqh6898-woohak/starlantern/releases/latest/download/starlantern.zip';
   SL.APK_URL = 'https://github.com/qkqh6898-woohak/starlantern/releases/latest/download/starlantern.apk';
@@ -44,7 +44,7 @@
         row('sound', '효과음', null, ui.toggle(SL.sfx.isOn(), v => { SL.sfx.setOn(v); if (v) SL.sfx.play('confirm'); }, '효과음')),
         row('play', '배경 음악', null, ui.toggle(SL.sfx.musicOn(), v => { SL.sfx.setMusic(v); if (v) SL.sfx.bgm('lobby'); }, '배경 음악')),
         row('chest', '최신 버전 받기', 'GitHub 릴리즈', h('div', { class: 'k-row' }, dl('APK', SL.APK_URL, 'sky', '안드로이드 앱(apk)'), dl('ZIP', SL.RELEASE_URL, 'ghost', '게임 묶음(zip)'))),
-        h('div', { class: 'st-foot' }, h('span', { class: 'k-sub k-num' }, '별등 항해단 v' + SL.VERSION), ui.btn('기록 지우기', { kind: 'danger', size: 'sm', onClick: reset }))
+        h('div', { class: 'st-foot' }, h('span', { class: 'k-sub k-num' }, '별빛 정원 v' + SL.VERSION), ui.btn('기록 지우기', { kind: 'danger', size: 'sm', onClick: reset }))
       ]
     });
   };

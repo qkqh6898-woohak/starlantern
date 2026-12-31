@@ -1,4 +1,4 @@
-# 별등 항해단 (Starlantern Voyagers) — shared brief for every agent
+# 별빛 정원 (Starlight Garden; first named 별등 항해단 / Starlantern Voyagers) — shared brief for every agent
 
 ## What this is
 A brand-new, original Korean mobile web game: a **collection RPG** (recruit heroines by gacha, raise them, form a party of 5, clear stages in auto battles). The owner wants it to look like a finished, published collection RPG — the level of the game-UI and character works in a Korean game-art portfolio gallery. Plain HTML + CSS + JavaScript, no build step, no libraries, no network calls. Phone held sideways.

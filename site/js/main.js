@@ -21,7 +21,7 @@
       <text ${at} fill="url(#${grad})">${t}</text></g>`;
   };
   const star = (cx, cy, R, r, n = 4) => Array.from({ length: n * 2 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / n, q = i % 2 ? r : R; return (i ? 'L' : 'M') + (cx + Math.cos(a) * q).toFixed(1) + ' ' + (cy + Math.sin(a) * q).toFixed(1); }).join('') + 'Z';
-  const LOGO = `<svg viewBox="0 0 380 236" class="tt-logo__svg" role="img" aria-label="별등 항해단">
+  const LOGO = `<svg viewBox="0 0 380 236" class="tt-logo__svg" role="img" aria-label="별빛 정원">
     <defs>
       <linearGradient id="ttg1" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffd34d"/><stop offset=".52" stop-color="#ffbb27"/><stop offset="1" stop-color="#ff8a1c"/></linearGradient>
       <linearGradient id="ttg2" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="#fff"/><stop offset=".52" stop-color="#e2f3ff"/><stop offset=".54" stop-color="#b5defF"/><stop offset="1" stop-color="#7cc3ff"/></linearGradient>
@@ -35,9 +35,9 @@
       <rect x="220" y="34" width="52" height="58" rx="16" fill="url(#ttg3)" stroke="#1f62ba" stroke-width="5"/>
       <path d="${star(246, 63, 21, 8.6, 5)}" fill="#ff9d1c" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
       <path d="M222 92h48l-7 12h-34z" fill="#ffc53d" stroke="#1f62ba" stroke-width="5" stroke-linejoin="round"/></g>
-    ${word('별등', 22, 104, 98, 'ttg1')}${word('항해단', 62, 196, 90, 'ttg2')}
+    ${word('별빛', 22, 104, 98, 'ttg1')}${word('정원', 118, 200, 98, 'ttg2')}
     <path d="${star(352, 116, 15, 4)}" fill="#fff"/><path d="${star(34, 146, 11, 3)}" fill="#fff"/></svg>`;
-  ui.logo = () => h('div', { class: 'tt-logo' }, h('div', { html: LOGO }), h('div', { class: 'tt-logo__sub' }, h('i'), h('span', null, 'STARLANTERN VOYAGERS'), h('i')));
+  ui.logo = () => h('div', { class: 'tt-logo' }, h('div', { html: LOGO }), h('div', { class: 'tt-logo__sub' }, h('i'), h('span', null, 'STARLIGHT GARDEN'), h('i')));
 
   const drift = () => { const b = ui.bg('lobby'); b.classList.add('lb-bg', 'fx-drift'); return b; };
 

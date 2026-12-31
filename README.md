@@ -1,4 +1,6 @@
-# 별등 항해단 (Starlantern Voyagers)
+# 별빛 정원 (Starlight Garden)
+
+옛 이름은 "별등 항해단"이에요. 저장소 이름, 파일 이름, 앱 꾸러미 이름(`com.starlantern.voyagers`)은 받기 주소와 덮어 설치가 끊기지 않게 그대로 둬요.
 
 가로 화면으로 하는 수집형 RPG 웹 게임이에요. 설치 없이 브라우저에서 돌아요.
 
