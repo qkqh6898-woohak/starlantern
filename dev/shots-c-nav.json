@@ -1,0 +1,41 @@
+[
+ {
+  "name": "k0",
+  "shot": false,
+  "eval": "window.audit=(tag)=>{const out=[]; const vis=e=>{const r=SL.rect(e);return r.w>0&&r.h>0&&e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})}; const roots=[SL.root,SL.$('#overlay')]; roots.forEach(R=>R.querySelectorAll('*').forEach(e=>{if(!vis(e))return; const r=SL.rect(e); if([...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())){const f=parseFloat(getComputedStyle(e).fontSize); if(f<11) out.push('font'+f+':'+e.textContent.slice(0,12)); if(e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline'&&getComputedStyle(e).overflow==='hidden') out.push('clip:'+e.textContent.slice(0,20)); if((r.x<0||r.x+r.w>SL.W+1||r.y<-1||r.y+r.h>391)&&!e.closest('.k-scroll--x,.k-modal__body,.gc-meet__en')&&!e.matches('.gc-meet__en')) out.push('off:'+e.textContent.slice(0,14));} if(e.tagName==='BUTTON'){const a=getComputedStyle(e,'::after'); let h=r.h,w=r.w; if(a.content!=='none'&&a.position==='absolute'){h=Math.max(h,parseFloat(a.height)||0);w=Math.max(w,parseFloat(a.width)||0)} if(h<39.5||w<39.5) out.push('small '+Math.round(w)+'x'+Math.round(h)+':'+(e.getAttribute('aria-label')||e.textContent).slice(0,12));}})); return tag+' '+[...new Set(out)].join(' | ')}; window.waitRes=async(f)=>{for(let i=0;i<3000&&SL.current==='battle';i++){f&&f(); await SL.wait(50);}}"
+ },
+ {
+  "name": "24_cut_aria",
+  "eval": "if(SL.adv.fight)SL.adv.fight.stop(); SL.go('lobby'); const H=['aria','aria']; ['aria','noct','flare','marin','ember'].forEach(i=>SL.core.dev.setHero(i,{lv:40,star:3})); SL.core.dev.clearTo('3-7'); SL.core.setParty(['aria','ember','flare','noct','marin']); SL.core.setSetting('auto',false); SL.core.add({k:'ap',n:50}); SL.adv.depart('3-8'); for(let i=0;i<900;i++){const b=SL.$('.bt-sk[data-uid=a0]'); if(b&&b.dataset.st==='ready'){b.click();} if(SL.adv.fight.cut){break;} await SL.wait(16)} await SL.wait(300); SL.adv.fight.paused=true",
+  "wait": 0
+ },
+ {
+  "name": "26_levelup",
+  "eval": "if(SL.adv.fight)SL.adv.fight.stop(); SL.go('lobby'); SL.core.reset(); SL.core.dev.clearTo('3-1'); SL.core.dev.setHero('aria',{lv:40}); SL.core.dev.setHero('marin',{lv:40}); SL.core.setParty(['aria','tori','yoru','marin','mimi']); SL.state.captain.exp=0; SL.state.settings.speed=3; SL.adv.depart('2-1'); for(let i=0;i<1500&&SL.current==='battle';i++) await SL.wait(50); return JSON.stringify(SL.params.res.levelUps)",
+  "wait": 2300
+ },
+ {
+  "name": "n1_next",
+  "shot": false,
+  "eval": "const b=SL.$$('.rs-foot button').find(x=>x.textContent.includes('다음')); b.click(); await SL.wait(900); return [SL.current,SL.params.stage||SL.params.stageId,!!SL.$('.k-modal'),SL.$('.k-modal')&&SL.$('.k-modal').textContent.slice(0,60)]"
+ },
+ {
+  "name": "n2_party",
+  "shot": false,
+  "eval": "const b=SL.$$('.k-modal button').find(x=>x.textContent.includes('편성')); b.click(); await SL.wait(900); const p=SL.current; const d=SL.$$('button').find(x=>x.textContent.includes('편성 완료')); if(d)d.click(); else SL.goBack(); await SL.wait(900); return [p,!!d,SL.current,!!SL.$('.k-modal'),SL.$('.k-modal')&&SL.$('.k-modal').textContent.slice(0,40)]"
+ },
+ {
+  "name": "n3_sweep",
+  "shot": false,
+  "eval": "SL.goBack(); SL.go('world',{stage:'1-1'}); await SL.wait(800); const a=SL.core.ap().cur; const b=SL.$$('.k-modal button').find(x=>x.textContent.includes('소탕 ×1')); b.click(); await SL.wait(1500); return [a,SL.core.ap().cur,SL.current]"
+ },
+ {
+  "name": "28_sweep",
+  "wait": 0
+ },
+ {
+  "name": "29_story",
+  "eval": "SL.go('lobby'); SL.core.reset(); ['aria','noct','flare','marin','brina'].forEach(i=>SL.core.dev.setHero(i,{lv:16,star:2})); SL.core.dev.clearTo('2-7'); SL.core.setParty(['aria','brina','flare','noct','marin']); SL.state.settings.speed=3; SL.state.settings.auto=true; SL.adv.depart('2-8'); await waitRes(); await SL.wait(2500); const e=SL.$('.rs-drops'); return [SL.params.r.win,e.children.length,e.scrollWidth,e.clientWidth,audit('win28')]",
+  "wait": 300
+ }
+]

@@ -1,0 +1,21 @@
+[
+ {"name":"01_world","eval":"SL.go('world')","wait":1100},
+ {"name":"02_sheet_ok","eval":"SL.$('[data-stage=\"1-1\"]').click()","wait":600},
+ {"name":"03_sheet_locked","eval":"SL.goBack(); await SL.wait(200); SL.$('[data-stage=\"1-8\"]').click()","wait":600},
+ {"name":"04_sheet_sweep","eval":"SL.goBack(); SL.core.dev.clearTo('2-7'); SL.go('world',{stage:'2-7'})","wait":800},
+ {"name":"05_sheet_noap","eval":"SL.goBack(); SL.core.spend('ap',SL.core.count('ap')-3); await SL.wait(200); SL.$('[data-stage=\"2-8\"]').click()","wait":700},
+ {"name":"06_gacha_first","eval":"SL.go('gacha',{first:true})","wait":1000},
+ {"name":"07_gacha_rates","eval":"SL.$('.gc-info').click()","wait":500},
+ {"name":"08_gacha_hot","eval":"SL.goBack(); await SL.wait(200); let n=0; const seq=[.5,.1, .1,.1, .5,.9, .01,.1, .5,.2, .1,.9, .5,.3, .5,.7, .02,.5, .5,.5]; SL.core.rng=()=>seq[n++%seq.length]; SL.$('.gc-ten .k-btn').click()","wait":1500},
+ {"name":"09_gacha_cards","eval":"for(let i=0;i<200&&!SL.$('.is-omen');i++) await SL.wait(20)","wait":150},
+ {"name":"10_gacha_ssr","eval":"for(let i=0;i<300&&!SL.$('.gc-meet.k-r-SSR');i++){ if(SL.$('.gc-meet')) SL.$('.gc-show').click(); await SL.wait(100);}","wait":1000},
+ {"name":"11_gacha_sum","eval":"for(let i=0;i<60&&!SL.$('.is-sum');i++){SL.$('.gc-show').click(); await SL.wait(200);}","wait":900},
+ {"name":"12_battle_wave","eval":"SL.core.rng=Math.random; const H=['aria','brina','flare','noct','marin']; H.forEach(i=>SL.core.dev.setHero(i,{lv:16})); SL.core.setParty(H); SL.core.add({k:'ap',n:100}); SL.core.setSetting('auto',false); SL.adv.depart('2-8'); for(let i=0;i<200&&!SL.$('.bt-banner');i++) await SL.wait(30)","wait":450},
+ {"name":"13_battle_ready","eval":"for(let i=0;i<200;i++){ if(SL.$$('.bt-sk[data-st=ready]').length>=2) break; await SL.wait(100);}","wait":60},
+ {"name":"14_battle_cutin","eval":"SL.$('.bt-sk[data-uid=a3]').click(); for(let i=0;i<60&&!SL.adv.fight.cut;i++) await SL.wait(16)","wait":350},
+ {"name":"15_battle_hits","eval":"SL.$('.bt-cutl').dispatchEvent(new PointerEvent('pointerdown'))","wait":300},
+ {"name":"16_battle_boss","eval":"SL.$('.bt-tog').click(); SL.adv.fight.speed=3; for(let i=0;i<900&&SL.adv.fight.b.wave<3;i++) await SL.wait(40); SL.adv.fight.speed=1","wait":500},
+ {"name":"17_battle_warn","eval":"SL.adv.fight.speed=2; for(let i=0;i<1200;i++){ if(!SL.adv.fight||SL.$('.is-warn')) break; await SL.wait(30);} if(SL.adv.fight) SL.adv.fight.speed=1","wait":600},
+ {"name":"18_battle_x3","eval":"if(SL.adv.fight) SL.adv.fight.speed=3","wait":1300},
+ {"name":"19_result","eval":"for(let i=0;i<900&&SL.current==='battle';i++) await SL.wait(100); return SL.params.r.win+' '+SL.params.r.stars+' '+SL.params.r.time","wait":2900}
+]

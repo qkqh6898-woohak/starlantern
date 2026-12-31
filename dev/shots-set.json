@@ -1,0 +1,4 @@
+[
+ {"name":"setup","shot":false,"eval":"const c=SL.core; c.pull(10); c.setSetting('lobbyPicked',true); c.setSetting('introDone',true); SL.go('lobby'); await SL.wait(900); SL.meta.settings(); await SL.wait(700); const a=document.querySelector('a.st-dl'), b=document.querySelector('.k-modal__body'), r=a.getBoundingClientRect(); return JSON.stringify({ver:SL.VERSION, href:a.href, target:a.target, w:Math.round(r.width), h:Math.round(r.height), scroll:b.scrollHeight, client:b.clientHeight, deco:getComputedStyle(a).textDecorationLine})"},
+ {"name":"settings","wait":300}
+]

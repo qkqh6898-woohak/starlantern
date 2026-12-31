@@ -1,0 +1,54 @@
+[
+ {
+  "name": "icons1",
+  "eval": "document.querySelector('#play').style.display='none'; const g=[...document.querySelectorAll('.c')]; window.showPart=(a,b)=>g.forEach((e,i)=>e.style.display=i>=a&&i<b?'':'none'); showPart(0,24); return SL.icons.length",
+  "wait": 300
+ },
+ {
+  "name": "icons2",
+  "eval": "showPart(24,48)",
+  "wait": 300
+ },
+ {
+  "name": "icons3",
+  "eval": "showPart(48,99)",
+  "wait": 300
+ },
+ {
+  "name": "fx",
+  "eval": "document.querySelector('#play').style.display='';document.querySelector('#icons').style.display='none';document.querySelectorAll('.t').forEach(t=>t.click()); document.getAnimations().forEach(a=>{const d=a.effect.getComputedTiming().duration;a.pause();a.currentTime=d*.34}); document.querySelector('.fx-flash-screen').style.opacity=0; document.querySelector('.fx-flash-screen').style.display='none'",
+  "wait": 250
+ },
+ {
+  "name": "fx_live",
+  "eval": "document.getAnimations().forEach(a=>a.play()); await new Promise(r=>setTimeout(r,1800)); SL.fx.burst(document.querySelectorAll('.t')[21],{count:30,spread:120})",
+  "wait": 150
+ },
+ {
+  "name": "fx_clean",
+  "shot": false,
+  "eval": "await new Promise(r=>setTimeout(r,1500)); return {hosts:document.querySelectorAll('.fx-host').length, stuck:ONCE.filter(n=>document.querySelector('.fx-'+n))}",
+  "wait": 1500
+ },
+ {
+  "name": "rotated_stage",
+  "eval": "const s=document.createElement('div');s.id='stage';s.style.cssText='position:fixed;left:700px;top:40px;width:844px;height:390px;transform-origin:0 0;transform:rotate(90deg) scale(.8);background:#cfeeff;z-index:5';s.innerHTML='<div id=tgt style=\"position:absolute;left:300px;top:150px;width:80px;height:60px;background:#fff\"></div>';document.body.append(s);const t=document.querySelector('#tgt');SL.fx.burst(t);SL.fx.float(t,'777','crit');const a=t.getBoundingClientRect();return [...document.querySelectorAll('.fx-host')].map(h=>{const b=h.getBoundingClientRect();return [(b.left-a.left-a.width/2).toFixed(2),(b.top-a.top-a.height/2).toFixed(2)]})",
+  "wait": 200
+ },
+ {
+  "name": "sfx",
+  "shot": false,
+  "eval": "document.querySelector('#stage').remove(); SL.sfx.play('tap'); window.dispatchEvent(new Event('pointerdown')); await new Promise(r=>setTimeout(r,200)); const st=AudioContext.prototype, orig=st.createGain; let made=0; st.createGain=function(){made++;return orig.call(this)}; const live={}; for(const n of SL.sfx.names){made=0;SL.sfx.play(n);live[n]=made;await new Promise(r=>setTimeout(r,60))} SL.sfx.setOn(false);made=0;SL.sfx.play('win');live.off=made;SL.sfx.setOn(true);SL.sfx.play('nope');SL.sfx.setMusic(true);made=0;SL.sfx.bgm('lobby');await new Promise(r=>setTimeout(r,500));live.bgm=made;SL.sfx.bgm('battle');await new Promise(r=>setTimeout(r,500));SL.sfx.bgm(null); return live"
+ },
+ {
+  "name": "measure",
+  "shot": false,
+  "dump": "measure.json",
+  "eval": "const o={}; for(const n of [...SL.sfx.names,'bgm:lobby','bgm:battle']){const d=(await SL.sfx.render(n)).getChannelData(0);let pk=0,sum=0,z=0,end=0,bad=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(!(v>=0))bad++;if(v>pk)pk=v;sum+=v*v;}for(let i=1;i<d.length;i++){if(Math.abs(d[i])>pk*.05)end=i;}for(let i=1;i<end;i++)if(d[i]*d[i-1]<0)z++;o[n]=[+pk.toFixed(2),Math.round(end/44.1-(n[3]===':'?0:500))+'ms',Math.round(z/2/(end/44100-(n[3]===':'?0:.5)))+'Hz',bad]} return o"
+ },
+ {
+  "name": "reduced",
+  "eval": "let n=0;for(const r of document.styleSheets[0].cssRules)if(r.media){r.media.mediaText='all';n++} await new Promise(r=>setTimeout(r,1500)); const t0=performance.now(), s=document.querySelector('.s'), out={rules:n}; for(const c of ONCE){const a=performance.now(); await SL.fx.play(s,'fx-'+c); out[c]=Math.round(performance.now()-a)} out.float=getComputedStyle(document.querySelector('.fx-float')).animationName; return out",
+  "shot": false
+ }
+]

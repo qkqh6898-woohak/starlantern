@@ -1,0 +1,42 @@
+[
+ {
+  "name": "k0",
+  "shot": false,
+  "eval": "window.audit=(tag)=>{const out=[]; const vis=e=>{const r=SL.rect(e);return r.w>0&&r.h>0&&e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})}; const roots=[SL.root,SL.$('#overlay')]; roots.forEach(R=>R.querySelectorAll('*').forEach(e=>{if(!vis(e))return; const r=SL.rect(e); if([...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())){const f=parseFloat(getComputedStyle(e).fontSize); if(f<11) out.push('font'+f+':'+e.textContent.slice(0,12)); if(e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline'&&getComputedStyle(e).overflow==='hidden') out.push('clip:'+e.textContent.slice(0,20)); if((r.x<0||r.x+r.w>SL.W+1||r.y<-1||r.y+r.h>391)&&!e.closest('.k-scroll--x,.k-modal__body,.gc-meet__en')&&!e.matches('.gc-meet__en')) out.push('off:'+e.textContent.slice(0,14));} if(e.tagName==='BUTTON'){const a=getComputedStyle(e,'::after'); let h=r.h,w=r.w; if(a.content!=='none'&&a.position==='absolute'){h=Math.max(h,parseFloat(a.height)||0);w=Math.max(w,parseFloat(a.width)||0)} if(h<39.5||w<39.5) out.push('small '+Math.round(w)+'x'+Math.round(h)+':'+(e.getAttribute('aria-label')||e.textContent).slice(0,12));}})); return tag+' '+[...new Set(out)].join(' | ')}; window.waitRes=async(f)=>{for(let i=0;i<3000&&SL.current==='battle';i++){f&&f(); await SL.wait(50);}}"
+ },
+ {
+  "name": "sanity",
+  "shot": false,
+  "eval": "SL.go('world'); await SL.wait(500); SL.root.append(SL.h('button',{style:{position:'absolute',left:'50px',top:'50px',fontSize:'9px',width:'20px',height:'20px'}},'x')); return audit('sanity')"
+ },
+ {
+  "name": "23_cut_noct",
+  "eval": "SL.go('lobby'); const H=['aria','noct']; ['aria','noct','flare','marin','ember'].forEach(i=>SL.core.dev.setHero(i,{lv:40,star:3})); SL.core.dev.clearTo('3-7'); SL.core.setParty(['aria','ember','flare','noct','marin']); SL.core.setSetting('auto',false); SL.core.add({k:'ap',n:50}); SL.adv.depart('3-8'); for(let i=0;i<900;i++){const b=SL.$('.bt-sk[data-uid=a3]'); if(b&&b.dataset.st==='ready'){b.click();} if(SL.adv.fight.cut){break;} await SL.wait(16)} await SL.wait(300); SL.adv.fight.paused=true",
+  "wait": 0
+ },
+ {
+  "name": "24_cut_flare",
+  "eval": "SL.adv.fight.stop(); SL.go('lobby'); const H=['aria','flare']; ['aria','noct','flare','marin','ember'].forEach(i=>SL.core.dev.setHero(i,{lv:40,star:3})); SL.core.dev.clearTo('3-7'); SL.core.setParty(['aria','ember','flare','noct','marin']); SL.core.setSetting('auto',false); SL.core.add({k:'ap',n:50}); SL.adv.depart('3-8'); for(let i=0;i<900;i++){const b=SL.$('.bt-sk[data-uid=a2]'); if(b&&b.dataset.st==='ready'){b.click();} if(SL.adv.fight.cut){break;} await SL.wait(16)} await SL.wait(300); SL.adv.fight.paused=true",
+  "wait": 0
+ },
+ {
+  "name": "24_cut_aria",
+  "eval": "SL.adv.fight.stop(); SL.go('lobby'); const H=['aria','aria']; ['aria','noct','flare','marin','ember'].forEach(i=>SL.core.dev.setHero(i,{lv:40,star:3})); SL.core.dev.clearTo('3-7'); SL.core.setParty(['aria','ember','flare','noct','marin']); SL.core.setSetting('auto',false); SL.core.add({k:'ap',n:50}); SL.adv.depart('3-8'); for(let i=0;i<900;i++){const b=SL.$('.bt-sk[data-uid=a0]'); if(b&&b.dataset.st==='ready'){b.click();} if(SL.adv.fight.cut){break;} await SL.wait(16)} await SL.wait(300); SL.adv.fight.paused=true",
+  "wait": 0
+ },
+ {
+  "name": "25_boss3",
+  "eval": "SL.adv.fight.paused=false; SL.$('.bt-tog').click(); SL.adv.fight.speed=3; for(let i=0;i<1500&&SL.adv.fight&&SL.adv.fight.b.wave<3;i++) await SL.wait(30); SL.adv.fight.speed=1",
+  "wait": 2400
+ },
+ {
+  "name": "26_levelup",
+  "eval": "SL.adv.fight.stop(); SL.go('lobby'); SL.core.reset(); SL.core.dev.clearTo('3-1'); SL.core.dev.setHero('aria',{lv:40}); SL.core.dev.setHero('marin',{lv:40}); SL.core.setParty(['aria','tori','yoru','marin','mimi']); SL.state.captain.exp=0; SL.state.settings.speed=3; SL.adv.depart('2-1'); for(let i=0;i<1500&&SL.current==='battle';i++) await SL.wait(50); return JSON.stringify(SL.params.res.levelUps)",
+  "wait": 2300
+ },
+ {
+  "name": "27_world3",
+  "eval": "SL.goBack(); await SL.wait(300); SL.goBack(); SL.$$('.wd-isle')[2].click()",
+  "wait": 1200
+ }
+]

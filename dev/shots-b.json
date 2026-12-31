@@ -1,0 +1,179 @@
+[
+ {
+  "name": "01_title",
+  "wait": 900
+ },
+ {
+  "name": "02_intro1",
+  "eval": "SL.$('.tt-hit').click()",
+  "wait": 2400
+ },
+ {
+  "name": "03_intro2",
+  "eval": "const h=SL.$('.k-screen:last-child .tt-hit'); h.click(); await SL.wait(100); h.click()",
+  "wait": 900
+ },
+ {
+  "name": "introEnd",
+  "shot": false,
+  "eval": "const h=SL.$('.k-screen:last-child .tt-hit'); h.click(); await SL.wait(80); h.click(); await SL.wait(80); h.click(); await SL.wait(400); return [SL.current, SL.state.settings.introDone]"
+ },
+ {
+  "name": "04_lobby_new",
+  "eval": "SL.go('lobby')",
+  "wait": 1300
+ },
+ {
+  "name": "05_quest_new",
+  "eval": "SL.go('quest')",
+  "wait": 800
+ },
+ {
+  "name": "rich",
+  "shot": false,
+  "eval": "const c=SL.core,d=c.dev; c.pull(10); d.clearTo('2-2'); [['aria',12,2,46],['noct',31,3,12],['marin',20,1,0],['flare',22,2,41],['brina',18,1,3],['luce',9,1,0],['ember',14,1,0],['mimi',7,1,0],['tori',15,2,8],['yoru',5,1,0],['pico',1,1,0]].forEach(x=>d.setHero(x[0],{lv:x[1],star:x[2],shards:x[3]})); ['kuro','dona','nemo','sylph'].forEach(k=>delete SL.state.heroes[k]); SL.state.wallet={gold:128400,gem:4350,ticket:12,exp_s:48,exp_m:17,exp_l:5}; SL.state.captain={name:'별빛항해선장님',lv:14,exp:180}; SL.state.gacha.pity=23; c.setParty(['brina','aria','luce','noct','flare']); c.track('levelup',3); c.setSetting('x',1)"
+ },
+ {
+  "name": "06_lobby_rich",
+  "eval": "SL.go('lobby')",
+  "wait": 1300
+ },
+ {
+  "name": "07_settings",
+  "eval": "SL.$('.lb-set').click()",
+  "wait": 500
+ },
+ {
+  "name": "settingsAct",
+  "shot": false,
+  "eval": "const t=SL.$$('.k-toggle'); const o=[SL.sfx.isOn(),SL.sfx.musicOn()]; t[0].click(); t[1].click(); o.push(SL.sfx.isOn(),SL.sfx.musicOn()); t[0].click(); t[1].click(); const i=SL.$('.st-input'); i.value='루미나'; SL.$('.st-row .k-btn').click(); o.push(SL.core.captain().name, SL.$('.lb-cap__n').textContent); i.value='  '; SL.$('.st-row .k-btn').click(); o.push(SL.core.captain().name); SL.goBack(); return o"
+ },
+ {
+  "name": "08_crew",
+  "eval": "SL.go('crew')",
+  "wait": 900
+ },
+ {
+  "name": "09_crew_end",
+  "eval": "SL.$('.cw-list').scrollTop=9999",
+  "wait": 400
+ },
+ {
+  "name": "10_crew_none",
+  "eval": "const f=SL.$$('.cw-f'); f[1].click(); f[7].click()",
+  "wait": 600
+ },
+ {
+  "name": "crewReset",
+  "shot": false,
+  "eval": "SL.$('.cw-none .k-btn').click(); await SL.wait(400); const n=SL.$$('.cw-grid .k-card').length; SL.$$('.k-seg__i')[2].click(); return [n, SL.$$('.cw-grid .k-card').slice(0,4).map(x=>x.dataset.hero)]"
+ },
+ {
+  "name": "11_hero_info",
+  "eval": "SL.$('.cw-grid .k-card[data-hero=aria]').click()",
+  "wait": 900
+ },
+ {
+  "name": "12_hero_skill",
+  "eval": "SL.$$('.hd-tabs .k-tab')[2].click()",
+  "wait": 500
+ },
+ {
+  "name": "13_hero_grow",
+  "eval": "SL.$$('.hd-tabs .k-tab')[1].click(); SL.$$('.hd-pm')[1].click(); SL.$$('.hd-pm')[3].click(); SL.$$('.hd-pm')[3].click(); SL.$$('.hd-pm')[5].click()",
+  "wait": 500
+ },
+ {
+  "name": "14_levelup",
+  "eval": "const a=[SL.core.hero('aria').lv,SL.core.count('gold')]; SL.$('.hd-go').click(); return a.concat(SL.core.hero('aria').lv,SL.core.count('gold'),SL.core.count('exp_m'))",
+  "wait": 520
+ },
+ {
+  "name": "15_starup",
+  "eval": "await SL.wait(1500); const a=SL.core.hero('aria'); SL.$('.hd-star .k-btn').click(); const b=SL.core.hero('aria'); return [a.star,a.shards,b.star,b.shards]",
+  "wait": 560
+ },
+ {
+  "name": "16_grow_after",
+  "wait": 2200
+ },
+ {
+  "name": "heroRep",
+  "shot": false,
+  "eval": "const nav=SL.$('.hd-nav--r'); nav.click(); await SL.wait(300); const id=SL.params.id; SL.$('.hd-rep .k-btn').click(); return [id, SL.state.lobby, SL.meta.rep()]"
+ },
+ {
+  "name": "17_hero_locked",
+  "eval": "SL.go('hero',{id:'sylph',tab:'grow'})",
+  "wait": 800
+ },
+ {
+  "name": "18_hero_max",
+  "eval": "SL.core.dev.setHero('noct',{lv:50,star:5,shards:12}); SL.go('hero',{id:'noct',tab:'grow'})",
+  "wait": 800
+ },
+ {
+  "name": "19_party",
+  "eval": "SL.go('party',{from:'world'})",
+  "wait": 800
+ },
+ {
+  "name": "20_party_sel",
+  "eval": "SL.$('.pt-slot[data-slot=\"2\"] .k-card').click()",
+  "wait": 500
+ },
+ {
+  "name": "partyAct",
+  "shot": false,
+  "eval": "const P=()=>SL.state.party.map(x=>x||'-').join(','); const o=[P()]; SL.$('.pt-bench [data-hero=marin]').click(); o.push(P()); SL.$('.pt-slot[data-slot=\"0\"] .k-card').click(); SL.$('.pt-slot[data-slot=\"1\"] .k-card').click(); o.push(P()); SL.$('.pt-slot[data-slot=\"1\"] .k-card').click(); SL.$('.pt-del').click(); o.push(P()); SL.$('.pt-slot[data-slot=\"2\"] .k-card').click(); SL.$('.pt-del').click(); o.push(P()); return o"
+ },
+ {
+  "name": "21_party_warn",
+  "wait": 500
+ },
+ {
+  "name": "22_party_auto",
+  "eval": "SL.$('.pt-side .k-btn--sky').click(); return SL.state.party",
+  "wait": 700
+ },
+ {
+  "name": "23_quest",
+  "eval": "SL.go('quest',{tab:'daily'})",
+  "wait": 900
+ },
+ {
+  "name": "24_quest_reward",
+  "eval": "const g=SL.core.claimable(); SL.$('.qs-row .k-btn--primary').click(); return [g,SL.core.claimable()]",
+  "wait": 800
+ },
+ {
+  "name": "25_quest_feat",
+  "eval": "SL.goBack(); SL.$$('.k-seg__i')[1].click()",
+  "wait": 800
+ },
+ {
+  "name": "questAll",
+  "shot": false,
+  "eval": "const g=SL.core.claimable(); SL.$('.qs-all').click(); await SL.wait(300); const m=SL.modals.length; SL.goBack(); return [g,SL.core.claimable(),m,SL.$('.qs-all').disabled]"
+ },
+ {
+  "name": "26_quest_done",
+  "wait": 500
+ },
+ {
+  "name": "audit",
+  "shot": false,
+  "eval": "const out={}; for(const s of [['lobby'],['crew'],['hero',{id:'aria',tab:'info'}],['hero',{id:'aria',tab:'grow'}],['hero',{id:'aria',tab:'skill'}],['party'],['party',{from:'world'}],['quest',{tab:'feat'}]]){ SL.go(s[0],s[1]||{}); await SL.wait(900); const R=SL.root,b=[]; R.querySelectorAll('*').forEach(e=>{ const t=[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim()); if(t){ const f=parseFloat(getComputedStyle(e).fontSize); if(f<11) b.push('font '+e.className+' '+f); if(e.scrollWidth>e.clientWidth+1&&e.clientWidth&&getComputedStyle(e).display!=='inline'&&!e.matches('.k-rarity')) b.push('clip '+e.className+' '+e.textContent.slice(0,14)); } if(e.tagName==='BUTTON'){ const r=SL.rect(e); const q=e.getBoundingClientRect(),cx=q.left+q.width/2,cy=q.top+q.height/2,inScroll=e.closest('.k-scroll,.k-scroll--x'); if(cx>0&&cy>0&&cx<innerWidth&&cy<innerHeight&&!inScroll){const t=document.elementFromPoint(cx,cy); if(!e.contains(t)&&!e.matches('.lb-tap')) b.push('covered '+e.className+' by '+(t&&t.className));} if(r.x<-1||r.x+r.w>SL.W+1&&!inScroll) b.push('off '+e.className); let hh=r.h,w=r.w; if(e.matches('.k-btn,.k-icobtn,.k-chip,.k-seg__i')) hh+=e.matches('.k-seg__i')?6:8; if(hh<39.5||w<36) b.push('small '+e.className+' '+Math.round(w)+'x'+Math.round(hh)); } }); out[s[0]+(s[1]?'/'+s[1].tab:'')]=[...new Set(b)].slice(0,8);} return out",
+  "dump": "audit.json"
+ },
+ {
+  "name": "27_reset_confirm",
+  "eval": "SL.go('lobby'); await SL.wait(300); SL.meta.settings(); SL.$('.st-foot .k-btn').click()",
+  "wait": 600
+ },
+ {
+  "name": "28_after_reset",
+  "eval": "SL.$$('.k-modal__foot .k-btn--danger').pop().click(); await SL.wait(500); return [SL.current, SL.core.owned().length, SL.core.captain().name, SL.modals.length]",
+  "wait": 600
+ }
+]

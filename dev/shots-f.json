@@ -1,0 +1,11 @@
+[
+ {"name":"base","wait":700},
+ {"name":"cards","eval":"SL.go('kitdemo',{page:'cards'},{replace:true})","wait":900},
+ {"name":"data","eval":"SL.go('kitdemo',{page:'data'},{replace:true})","wait":700},
+ {"name":"popup","eval":"SL.go('kitdemo',{page:'popup'},{replace:true}); SL.ui.toast('행동력이 모자라요')","wait":500},
+ {"name":"modal","eval":"SL.kitdemo.modal()","wait":600},
+ {"name":"confirm","eval":"SL.goBack(); window.__c='x'; SL.ui.confirm('별조각 1,500개로 10회 모집할까요?\\n모집권은 쓰지 않아요.','모집').then(v=>window.__c=v)","wait":600},
+ {"name":"rewards","eval":"SL.goBack(); await SL.wait(50); const c=window.__c; SL.kitdemo.rewards(); return c","wait":1000},
+ {"name":"logic","shot":false,"eval":"const o={W:SL.W,scale:SL.scale,rot:SL.rotated,modals:SL.modals.length}; SL.goBack(); o.after=SL.modals.length; const r=SL.rect(document.querySelector('.k-topbar__back')); o.back=[r.x,r.y,r.w,r.h].map(Math.round); o.small=[...document.querySelectorAll('#screen *')].filter(e=>e.childNodes.length&&[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())&&parseFloat(getComputedStyle(e).fontSize)<11).length; SL.goBack(); o.cur=SL.current; o.lobbyBack=SL.goBack(); SL.store.set('t',{a:1}); o.st=SL.store.get('t').a; return o"},
+ {"name":"lobby","wait":500}
+]

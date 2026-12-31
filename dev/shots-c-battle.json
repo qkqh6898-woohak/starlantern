@@ -1,0 +1,17 @@
+[
+ {"name":"b0","shot":false,"eval":"const H=['aria','brina','flare','noct','marin']; H.forEach(i=>SL.core.dev.setHero(i,{lv:6})); SL.core.setParty(H); SL.core.dev.clearTo('1-7'); SL.core.setSetting('auto',false); SL.adv.depart('1-7')","wait":1500},
+ {"name":"b1_wave","wait":0},
+ {"name":"b2_fight","wait":2500},
+ {"name":"b3_ready","eval":"for(let i=0;i<60;i++){ if(SL.$$('.bt-sk[data-st=ready]').length>=2) break; await SL.wait(200);} return SL.adv.fight.b.time","wait":100},
+ {"name":"b4_cut","eval":"SL.$('.bt-sk[data-st=ready]').click(); for(let i=0;i<40&&!SL.adv.fight.cut;i++) await SL.wait(16)","wait":300},
+ {"name":"b5_hit","eval":"SL.$('.bt-cutl').dispatchEvent(new PointerEvent('pointerdown'))","wait":260},
+ {"name":"b6_noct","eval":"for(let i=0;i<80;i++){const s=SL.$('.bt-sk[data-uid=a3]'); if(s.dataset.st=='ready'){s.click();break;} await SL.wait(100)} for(let i=0;i<60&&!SL.adv.fight.cut;i++) await SL.wait(16); SL.$('.bt-cutl').dispatchEvent(new PointerEvent('pointerdown'))","wait":330},
+ {"name":"b7_pause","eval":"SL.goBack()","wait":500},
+ {"name":"b8_confirm","eval":"SL.$('.k-modal__foot button').click()","wait":500},
+ {"name":"b9_after","eval":"const a=SL.core.ap().cur; const bs=SL.$$('.k-modal__foot button'); bs[bs.length-1].click(); await SL.wait(100); return [a,SL.core.ap().cur,SL.current,SL.adv.fight,SL.state.run]","wait":800},
+ {"name":"c1_boss","eval":"SL.goBack(); SL.core.setSetting('auto',true); SL.adv.depart('1-8'); await SL.wait(1500); SL.adv.fight.speed=3; for(let i=0;i<400;i++){ if(SL.adv.fight.b.wave==2) break; await SL.wait(50);} SL.adv.fight.speed=1","wait":500},
+ {"name":"c2_bossfight","wait":3000},
+ {"name":"c3_warn","eval":"SL.adv.fight.speed=2; for(let i=0;i<900;i++){ if(SL.$('.is-warn')) break; await SL.wait(30);} SL.adv.fight.speed=1; return SL.adv.fight.b.time","wait":700},
+ {"name":"c4_land","eval":"for(let i=0;i<400;i++){ if(!SL.$('.is-warn')) break; await SL.wait(16);} ","wait":200},
+ {"name":"c5_x3","eval":"SL.adv.fight.speed=3;","wait":1500}
+]

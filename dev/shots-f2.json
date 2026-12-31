@@ -1,0 +1,3 @@
+[{"name":"w700","eval":"SL.go('kitdemo',{page:'cards'},{replace:true})","wait":700},
+{"name":"tall","eval":"SL.ui.modal({title:'아주 긴 제목이 들어가도 한 줄로 줄어드는지 보는 창이에요 정말로 길어요 끝',body:'긴 글이에요.\\n'.repeat(30),buttons:[{label:'확인',kind:'primary'}]}); return SL.W","wait":500},
+{"name":"rot","size":[390,844],"eval":"SL.goBack(); await SL.wait(500); const b=document.querySelector('.k-topbar__back'),r=b.getBoundingClientRect(),p=SL.toStage(r.left+r.width/2,r.top+r.height/2),q=SL.rect(b); return [SL.rotated,p,q,document.elementFromPoint(r.left+20,r.top+20).closest('button')===b]","wait":300,"shot":false}]

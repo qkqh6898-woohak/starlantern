@@ -1,0 +1,16 @@
+[
+ {"name":"g1_first","eval":"SL.go('gacha',{first:true})","wait":1000},
+ {"name":"g2_rates","eval":"SL.$('.gc-info').click()","wait":600},
+ {"name":"g3_gather","eval":"SL.goBack(); await SL.wait(200); let n=0; const seq=[.5,.1, .1,.1, .5,.9, .01,.1, .5,.2, .1,.9, .5,.3, .5,.7, .02,.5, .5,.5]; SL.core.rng=()=>seq[n++%seq.length]; SL.$('.gc-ten .k-btn').click()","wait":600},
+ {"name":"g4_hot","wait":750},
+ {"name":"g5_cards","wait":1500},
+ {"name":"g6_ssr","eval":"for(let i=0;i<200&&!SL.$('.gc-meet');i++) await SL.wait(50)","wait":1100},
+ {"name":"g7_sr","eval":"for(let i=0;i<9&&!SL.$('.gc-meet.k-r-SR');i++){SL.$('.gc-show').click(); await SL.wait(600);}","wait":900},
+ {"name":"g8_sum","eval":"for(let i=0;i<12&&!SL.$('.is-sum');i++){SL.$('.gc-show').click(); await SL.wait(600);}","wait":900},
+ {"name":"g9_lobby","shot":false,"eval":"SL.$('.gc-sumb button').click(); await SL.wait(400); return SL.current","wait":100},
+ {"name":"h1_again","eval":"SL.go('gacha')","wait":900},
+ {"name":"h2_one","eval":"SL.$('.gc-btns .k-btn').click(); await SL.wait(400); SL.$('.gc-skip').click(); await SL.wait(900); if(SL.$('.gc-meet')) SL.$('.gc-show').click()","wait":900},
+ {"name":"h3_dup","eval":"SL.$('.gc-sumb button').click(); let n=0; SL.core.rng=()=>.01; await SL.wait(200); SL.core.add({k:'gem',n:9000}); SL.$('.gc-ten .k-btn').click(); await SL.wait(400); const c=SL.$('.k-modal__foot .k-btn--primary'); window.hadc=!!c; if(c) c.click(); await SL.wait(300); SL.$('.gc-skip').click(); for(let i=0;i<200&&!SL.$('.gc-meet');i++) await SL.wait(50); return hadc","wait":1000},
+ {"name":"h4_dupsum","eval":"SL.$('.gc-skip').click(); await SL.wait(300)","wait":900},
+ {"name":"h5_short","eval":"SL.$('.gc-sumb button').click(); SL.state.wallet.gem=20; SL.state.wallet.ticket=0; SL.emit('change'); await SL.wait(200); SL.$('.gc-ten .k-btn').click()","wait":600}
+]

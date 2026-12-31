@@ -1,0 +1,10 @@
+[
+ {"name":"r0","shot":false,"eval":"window.waitRes=async()=>{for(let i=0;i<1800;i++){if(SL.current!=='battle')return; await SL.wait(100);}}; const H=['aria','brina','flare','noct','marin']; H.forEach(i=>SL.core.dev.setHero(i,{lv:9})); SL.core.setParty(H); SL.core.dev.clearTo('1-7'); SL.core.setSetting('speed',3); const g=SL.state.wallet.gold; SL.adv.depart('1-8'); await SL.wait(8000); return [SL.adv.fight.b.time]","wait":0},
+ {"name":"r1_x3","wait":0},
+ {"name":"r2_win","eval":"await waitRes(); return JSON.stringify(SL.params.r)+JSON.stringify(SL.params.res)","wait":3600},
+ {"name":"r3_winb","eval":"SL.goBack()","wait":600},
+ {"name":"r4_next","eval":"SL.$('.rs-foot .k-btn--primary').click()","wait":900},
+ {"name":"r5","shot":false,"eval":"SL.goBack(); SL.core.dev.setHero('tori',{lv:1}); SL.core.setParty(['tori',null,'yoru',null,null]); const a=SL.core.ap().cur; SL.adv.depart('2-1'); await waitRes(); return [a,SL.core.ap().cur,SL.params.res]","wait":0},
+ {"name":"r6_lose","wait":1200},
+ {"name":"r7_after","eval":"SL.$('.rs-foot .k-btn').click(); return [SL.adv.fight,SL.state.run]","wait":900}
+]

@@ -1,0 +1,11 @@
+[
+ {"name":"w1_new","eval":"SL.go('world')","wait":1200},
+ {"name":"w2_sheet","eval":"SL.$('[data-stage=\"1-1\"]').click()","wait":700},
+ {"name":"w3_locked","eval":"SL.goBack(); await SL.wait(200); SL.$('[data-stage=\"1-3\"]').click(); await SL.wait(300); SL.$('.wd-start').click()","wait":400},
+ {"name":"w4_mid","eval":"SL.goBack(); SL.core.dev.clearTo('2-3'); SL.state.stages['1-6'].stars=2; SL.go('lobby'); await SL.wait(250); SL.go('world',{chapter:2})","wait":1300},
+ {"name":"w5_sweep","eval":"SL.$('[data-stage=\"2-2\"]').click()","wait":700},
+ {"name":"w6_swept","eval":"SL.$$('.wd-foot button')[1].click()","wait":900},
+ {"name":"w7_noap","eval":"SL.goBack(); await SL.wait(300); SL.core.spend('ap', SL.core.count('ap')-3); SL.goBack(); await SL.wait(200); SL.$('[data-stage=\"2-8\"]').click()","wait":700},
+ {"name":"w8_noap2","eval":"SL.goBack(); await SL.wait(200); SL.$('[data-stage=\"2-4\"]').click()","wait":2500},
+ {"name":"w9_ch3","eval":"SL.goBack(); await SL.wait(200); SL.$$('.wd-isle')[2].click()","wait":1200}
+]
